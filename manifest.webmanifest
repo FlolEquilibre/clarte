@@ -1,0 +1,15 @@
+{
+  "name": "Clarté",
+  "short_name": "Clarté",
+  "description": "Vue globale, projets et One thing par domaine",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d2766",
+  "theme_color": "#1d2766",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

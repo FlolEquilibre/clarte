@@ -139,7 +139,7 @@ h1,h2,h3,.one,.big,.sum strong{letter-spacing:-.02em}
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
 {
-const VERSION='2.1';
+const VERSION='2.2';
 const K='clarte-v2',SK='clarte-sync',DEF_REPO='FlolEquilibre/clarte-donnees';
 const PAL=['#ff4f2e','#2f6fed','#e0447c','#0f9d58','#6b5cff','#b07a2a','#f59e0b','#0aa2c0'];
 const GRIP='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
@@ -199,7 +199,7 @@ const trail=n=>{const t=[];while(n&&n.level){t.unshift(n);n=byId(n.parent)}retur
 const domOf=n=>{const t=trail(n);return t.length?dom(t[0].parent):null};
 const desc=id=>{const out=[];const w=p=>kids(p).forEach(k=>{out.push(k);w(k.id)});w(id);return out};
 const domainOne=d=>{const p=open(d.id)[0];return p?cur(p):null};
-const buyDom=b=>{const p=byId(b.pid);return p?domOf(p):null};
+const buyDom=b=>{const p=byId(b.pid);return p?domOf(p):(b.dom?dom(b.dom)||null:null)};
 const now=()=>Date.now();
 const touch=r=>{r.u=now();return r};
 function kill(ids){S.del=S.del||{};const t=now();ids.forEach(id=>{S.del[id]=t})}
@@ -232,10 +232,10 @@ function card(d){
   if(one){
     const p=projs[0],tk=desc(p.id).filter(i=>i.level===3),dn=tk.filter(i=>i.done).length,pct=tk.length?Math.round(dn/tk.length*100):0;
     const tr=trail(one).slice(0,-1).map(t=>esc(t.title)).join(' › ');
-    mid='<p class="lab">One thing</p><p class="one">'+esc(one.title)+'</p>'+(tr?'<p class="tr">'+tr+'</p>':'')+(one.level<3?'<p class="tr">À découper en '+(one.level===1?'étapes':'tâches')+'</p>':'')
+    mid='<p class="lab">One thing</p><p class="one">'+esc(one.title)+'</p>'+(tr?'<p class="tr">'+tr+'</p>':'')
       +(tk.length?'<div class="bar"><i style="width:'+pct+'%"></i></div><p class="tr">'+dn+'/'+tk.length+' tâches de ce projet</p>':'');
   }
-  const list=projs.map((p,k)=>{const c=cur(p);return '<li class="'+(k?'':'first')+'" data-act="proj" data-id="'+esc(p.id)+'"><span class="rk">'+(k+1)+'</span><div><b>'+esc(p.title)+'</b>'+(k?'<span class="t">'+(c===p?'À découper en étapes':esc(c.title))+'</span>':'')+'</div></li>'}).join('');
+  const list=projs.map((p,k)=>{const c=cur(p);return '<li class="'+(k?'':'first')+'" data-act="proj" data-id="'+esc(p.id)+'"><span class="rk">'+(k+1)+'</span><div><b>'+esc(p.title)+'</b>'+(k&&c!==p?'<span class="t">'+esc(c.title)+'</span>':'')+'</div></li>'}).join('');
   return '<article class="card" tabindex="0" data-act="dom" data-id="'+esc(d.id)+'" style="--c:'+col(d.color)+'"><div class="ch"><span class="dot"></span><h2>'+esc(d.name)+'</h2><span class="cnt">'+pl(projs.length,'projet','projets')+'</span></div>'+mid
     +(list?'<p class="lab2">Projets par importance</p><ul class="pj">'+list+'</ul>':'')
     +(nb?'<p class="ft">'+pl(nb,'achat en attente','achats en attente')+'</p>':'')+'</article>';
@@ -252,10 +252,10 @@ function row(i,lvl,rank){
   return '<div class="row'+(i.done?' done':'')+'" data-id="'+id+'"><button class="grip" aria-label="Déplacer">'+GRIP+'</button><button class="chk" data-act="chk" data-id="'+id+'" aria-label="Terminé" aria-pressed="'+!!i.done+'">'+CHK+'</button><div class="rt" data-act="'+(openable?'node':'edit')+'" data-id="'+id+'"><b>'+rk+esc(i.title)+'</b>'+(meta?'<small>'+meta+'</small>':'')+'</div><button class="more" data-act="edit" data-id="'+id+'" aria-label="Modifier">'+DOTS+'</button>'+(openable?'<button class="go" data-act="node" data-id="'+id+'" aria-label="Ouvrir">'+CHEV+'</button>':'')+'</div>';
 }
 function buyRow(b,showP){
-  const p=byId(b.pid),d=p?domOf(p):null,id=esc(b.id),pr=[1,2,3].includes(+b.prio)?+b.prio:2;
+  const p=byId(b.pid),d=buyDom(b),id=esc(b.id),pr=[1,2,3].includes(+b.prio)?+b.prio:2;
   const lk=/^https:\/\//i.test(b.link||'')?'<a class="lk" href="'+esc(b.link)+'" target="_blank" rel="noopener">Lien</a>':'';
   return '<div class="brow'+(b.done?' done':'')+'" style="--c:'+col(d&&d.color)+'"><button class="chk" data-act="bchk" data-id="'+id+'" aria-label="Acheté" aria-pressed="'+!!b.done+'">'+CHK+'</button><div class="rt" data-act="bedit" data-id="'+id+'"><b>'+esc(b.name)+'</b><small>'
-    +(showP?'<span class="dot sm"></span>'+esc(p?p.title:'Sans projet')+' · ':'')+'<span class="pr p'+pr+'">'+PR[pr]+'</span>'+(b.date?' · '+fmtD(b.date):'')+(b.done&&b.doneAt?' · acheté le '+fmtD(b.doneAt):'')+'</small></div>'+lk+'<span class="price">'+(b.price?eur(b.price):'')+'</span></div>';
+    +(showP?'<span class="dot sm"></span>'+esc(p?p.title:(d?d.name:'Sans projet'))+' · ':'')+'<span class="pr p'+pr+'">'+PR[pr]+'</span>'+(b.date?' · '+fmtD(b.date):'')+(b.done&&b.doneAt?' · acheté le '+fmtD(b.doneAt):'')+'</small></div>'+lk+'<span class="price">'+(b.price?eur(b.price):'')+'</span></div>';
 }
 function buysPanel(node){
   const bs=sortB(S.buys.filter(b=>b.pid===node.id)),vis=ui.past?bs:bs.filter(b=>!b.done),tot=bs.filter(b=>!b.done).reduce((s,b)=>s+(+b.price||0),0);
@@ -465,8 +465,8 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show()})});
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
   }).catch(()=>{});
-  let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
+  let reloaded=false;const hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl&&!reloaded){reloaded=true;location.reload()}});
 }
 
 render();

@@ -17,7 +17,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font-family:var(--f)}
 h1,h2,h3,.one,.big,.sum strong,.accN strong{letter-spacing:-.02em}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.wrap{margin:0 auto;padding-left:max(16px,2.5vw,env(safe-area-inset-left,0px));padding-right:max(16px,2.5vw,env(safe-area-inset-right,0px))}
 .top{background:var(--band);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-top:16px;padding-bottom:16px}
 .brand{flex:1 1 0}
@@ -40,7 +40,7 @@ h1,h2,h3,.one,.big,.sum strong,.accN strong{letter-spacing:-.02em}
 .upd .b{background:#fff;color:#14152b;border-color:#fff}
 .alert{display:none;border:1px solid light-dark(#ffb7a8,#6a2a1a);background:light-dark(#fff1ec,#3a1710);color:light-dark(#8a1c06,#ffc9bb);font-weight:600}
 .alert.on{display:flex}
-.top2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;padding-top:20px}
+.top2{padding-top:20px}
 .hero,.here{background:var(--band);color:#fff;border-radius:18px;padding:18px 22px 20px;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .hero{min-height:170px}
 .hero .lab,.here .lab{color:#ffb7a8}
@@ -54,11 +54,17 @@ h1,h2,h3,.one,.big,.sum strong,.accN strong{letter-spacing:-.02em}
 .hero .due.late,.here .due.late{background:#ffb7a8;color:#5a1405}
 .here{margin-bottom:16px}
 .here.none{background:var(--soft);color:var(--mut)}
-.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start}
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-content:start}
 .today .tt{grid-column:1/-1;font-size:18px;margin:2px 0 0;font-weight:700}
-.slot{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.slot{border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px;background:var(--card);display:flex;flex-direction:column;gap:2px}
 .slot h3{font-size:13px;margin:0 0 2px;color:var(--mut);font-weight:700}
-.slot .t{font-weight:700;font-size:17px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.slot .t{font-weight:800;font-size:21px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.nx2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:14px}
+.nx2 .nl{font-size:12px;font-weight:700;color:var(--mut)}
+.nx2 b{font-weight:600}
+.nx2 .lnk{min-height:36px}
+.more2{font-size:13px;color:var(--mut);margin:0;padding:8px 0 0;border-top:1px solid var(--line);font-weight:600}
+.cl{align-self:center;font-size:13px;font-weight:700;color:var(--mut);margin-right:2px}
 .slot.ok .t{text-decoration:line-through;color:var(--mut)}
 .slot .lnk{align-self:flex-start;min-height:36px}
 .sugg{margin:2px 0 8px;font-size:14px;color:var(--mut)}
@@ -199,9 +205,8 @@ h1,h2,h3,.one,.big,.sum strong,.accN strong{letter-spacing:-.02em}
 #toast button{flex:none;background:none;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:36px;padding:0 12px;font-weight:600;font-size:14px;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(min-width:600px){#ov{align-items:center}}
-@media(max-width:860px){.top2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.icons{order:2}.tabs{order:3;width:100%}.tabs button{flex:1 1 auto;padding:0 10px}}
-@media(max-width:600px){.brand h1{font-size:28px}.fb{display:block}.card.fold .lab2,.card.fold .pj,.card.fold .bar,.card.fold .barl{display:none}.accTop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brand h1{font-size:28px}.fb{display:block}.card.fold .lab2,.card.fold .pj,.card.fold .bar,.card.fold .barl,.card.fold .more2{display:none}.accTop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.today{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}.ib.spin svg{animation:none}}
 </style></head><body>
@@ -211,7 +216,7 @@ h1,h2,h3,.one,.big,.sum strong,.accN strong{letter-spacing:-.02em}
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
 {
-const VERSION='2.3';
+const VERSION='2.4';
 const K='clarte-v2',SK='clarte-sync',DEF_REPO='FlolEquilibre/clarte-donnees';
 const PAL=['#ff4f2e','#2f6fed','#e0447c','#0f9d58','#6b5cff','#b07a2a','#f59e0b','#0aa2c0','#5c6b00','#8e44ad','#00897b','#d84315','#3949ab','#c2185b','#43a047','#0277bd','#6d4c41','#ef6c00','#7b1fa2','#00838f','#9e9d24','#e53935','#5e35b1','#546e7a'];
 const GRIP='<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
@@ -261,7 +266,7 @@ let S=null;
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!valid(S))S=sample();
 if(!Array.isArray(S.picks))S.picks=[];
-const ui={tab:'home',path:[],past:false,filter:'',focus:'',unfold:{},accAll:false};
+const ui={tab:'home',path:[],past:false,filter:'',lieu:'',focus:'',unfold:{},accAll:false};
 try{ui.past=localStorage.getItem(K+'-past')==='1';ui.unfold=JSON.parse(localStorage.getItem(K+'-unfold'))||{}}catch(e){}
 let SY={token:'',repo:DEF_REPO};
 try{Object.assign(SY,JSON.parse(localStorage.getItem(SK))||{})}catch(e){}
@@ -276,14 +281,22 @@ const domOf=n=>{const t=trail(n);return t.length?dom(t[0].parent):null};
 const desc=id=>{const out=[];const w=p=>kids(p).forEach(k=>{out.push(k);w(k.id)});w(id);return out};
 const dOrd=d=>typeof d.order==='number'?d.order:1000+S.domains.indexOf(d);
 const doms=()=>[...S.domains].sort((a,b)=>dOrd(a)-dOrd(b));
-const domainOne=d=>{const p=open(d.id)[0];return p?cur(p):null};
-const topOne=()=>{for(const d of doms()){const o=domainOne(d);if(o)return o}return null};
+const domainOne=d=>{for(const p of open(d.id)){const n=nextUp(p);if(n)return n}return null};
 const buyDom=b=>{const p=byId(b.pid);return p?domOf(p):(b.dom?dom(b.dom)||null:null)};
 const now=()=>Date.now();
 const touch=r=>{r.u=now();return r};
 function kill(ids){S.del=S.del||{};const t=now();ids.forEach(id=>{S.del[id]=t})}
 const leaf=i=>!S.items.some(c=>c.parent===i.id);
 const openLeaves=n=>leaf(n)?(n.done?[]:[n]):open(n.id).flatMap(openLeaves);
+const REP={d1:'Chaque jour',w1:'Chaque semaine',w2:'Toutes les 2 semaines',m1:'Chaque mois'};
+const waiting=i=>!!(i.rep&&REP[i.rep]&&!i.done&&okDate(i.due)&&i.due>today());
+const nextUp=n=>{if(leaf(n))return !n.done&&!waiting(n)?n:null;for(const k of open(n.id)){const r=nextUp(k);if(r)return r}return null};
+const nextWait=n=>desc(n.id).filter(x=>leaf(x)&&waiting(x)).map(x=>x.due).sort()[0]||'';
+const fmtW=s=>{if(!okDate(s))return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
+const addRep=(s,r)=>{const [y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d);if(r==='d1')x.setDate(x.getDate()+1);else if(r==='w1')x.setDate(x.getDate()+7);else if(r==='w2')x.setDate(x.getDate()+14);else x.setMonth(x.getMonth()+1);return ymd(x)};
+const nextOcc=i=>{const t=today();let n=addRep(okDate(i.due)?i.due:t,i.rep),g=0;while(n<=t&&g++<400)n=addRep(n,i.rep);return n};
+const live=id=>{const i=byId(id);return i&&!i.done?i:null};
+const lieux=()=>{const m=new Map();S.buys.forEach(b=>{const l=(b.lieu||'').trim();if(l&&!m.has(l.toLowerCase()))m.set(l.toLowerCase(),l)});return [...m.values()].sort((a,b)=>a.localeCompare(b,'fr'))};
 const nextOrd=pid=>kids(pid).reduce((m,k)=>Math.max(m,k.order),-1)+1;
 const sortB=a=>[...a].sort((x,y)=>(x.done-y.done)||((x.prio||2)-(y.prio||2))||(x.date||'9999').localeCompare(y.date||'9999')||String(x.name).localeCompare(String(y.name)));
 const crumbs=(i,from)=>trail(i).slice(from||0,-1).filter(t=>t.title!==i.title&&t.title!==GEN).map(t=>esc(t.title)).join(' › ');
@@ -298,11 +311,13 @@ function settle(pid){
   return msg;
 }
 function dueChip(i){
-  if(!okDate(i.due))return '';const t=today();
-  if(i.done)return '<span class="due">'+fmtD(i.due)+'</span>';
-  if(i.due<t)return '<span class="due late">En retard · '+fmtD(i.due)+'</span>';
-  if(i.due===t)return '<span class="due now">Pour aujourd\'hui</span>';
-  return '<span class="due">Pour le '+fmtD(i.due)+'</span>';
+  const r=i.rep&&REP[i.rep]?REP[i.rep]:'';
+  if(!okDate(i.due))return r?'<span class="due">'+r+'</span>':'';
+  const t=today();
+  if(i.done)return '<span class="due">'+fmtW(i.due)+'</span>';
+  if(i.due<t)return '<span class="due late">En retard · '+fmtW(i.due)+(r?' · '+r:'')+'</span>';
+  if(i.due===t)return '<span class="due now">Pour aujourd\'hui'+(r?' · '+r:'')+'</span>';
+  return '<span class="due">'+(r?r+' · prochaine le ':'Pour le ')+fmtW(i.due)+'</span>';
 }
 const linkify=s=>esc(s).replace(/https:\/\/[^\s<]+/g,u=>{const m=u.match(/^(.*?)([.,;:!?)]*)$/);return '<a href="'+m[1]+'" target="_blank" rel="noopener">'+m[1]+'</a>'+m[2]});
 const typing=()=>{const a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.closest('#app')&&a.value)};
@@ -344,7 +359,9 @@ function header(){
 }
 
 /* Vue globale */
-function pickOf(slot){const r=(S.picks||[]).find(x=>x.id===slot);if(!r||!r.task)return null;const i=byId(r.task);if(!i||(i.done&&i.doneAt!==today()))return null;return i}
+const pickRec=slot=>(S.picks||[]).find(x=>x.id===slot);
+function pickOf(slot){const r=pickRec(slot);if(!r)return null;const i=byId(r.task);if(i&&(!i.done||i.doneAt===today()))return i;return r.next?live(r.next):null}
+function nextOf(slot){const r=pickRec(slot);if(!r||!r.next)return null;const n=live(r.next);return n&&n!==pickOf(slot)?n:null}
 const isPro=d=>/entreprise/i.test(d.name);
 function suggest(slot,other){
   const ds=slot==='pro'?doms().filter(isPro):doms().filter(d=>!isPro(d));
@@ -353,8 +370,9 @@ function suggest(slot,other){
 }
 function slotHtml(slot){
   const i=pickOf(slot);
-  if(i){const d=domOf(i),tr=crumbs(i);
-    return '<div class="slot'+(i.done?' ok':'')+'" style="--c:'+col(d&&d.color)+'"><h3>'+PSLOT[slot]+'</h3><div class="oneRow"><button class="chk" data-act="chk" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.done+'" aria-label="Marquer comme fait">'+CHK+'</button><div><p class="t">'+esc(i.title)+'</p><p class="tr"><span class="dot sm"></span> '+esc(d?d.name:'')+(tr?' · '+tr:'')+'</p>'+dueChip(i)+'</div></div><button class="lnk" data-act="pick" data-slot="'+slot+'">'+(i.done?'Choisir la suivante':'Changer')+'</button></div>'}
+  if(i){const d=domOf(i),tr=crumbs(i),n=nextOf(slot);
+    const nx=i.done?'':'<div class="nx2">'+(n?'<span class="nl">Ensuite</span><b>'+esc(n.title)+'</b><button class="lnk" data-act="pick" data-slot="'+slot+'" data-mode="next">Changer</button>':'<button class="lnk" data-act="pick" data-slot="'+slot+'" data-mode="next">Choisir la suivante à l\'avance</button>')+'</div>';
+    return '<div class="slot'+(i.done?' ok':'')+'" style="--c:'+col(d&&d.color)+'"><h3>'+PSLOT[slot]+'</h3><div class="oneRow"><button class="chk" data-act="chk" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.done+'" aria-label="Marquer comme fait">'+CHK+'</button><div><p class="t">'+esc(i.title)+'</p><p class="tr"><span class="dot sm"></span> '+esc(d?d.name:'')+(tr?' · '+tr:'')+'</p>'+dueChip(i)+'</div></div><button class="lnk" data-act="pick" data-slot="'+slot+'">'+(i.done?'Choisir la suivante':'Changer')+'</button>'+nx+'</div>'}
   const s=suggest(slot,pickOf(slot==='pro'?'perso':'pro'));
   return '<div class="slot"><h3>'+PSLOT[slot]+'</h3>'+(s?'<p class="sugg">Suggestion : <b>'+esc(s.title)+'</b></p><div class="acts2"><button class="b sm pri" data-act="pickset" data-slot="'+slot+'" data-id="'+esc(s.id)+'">Choisir celle-ci</button><button class="b sm" data-act="pick" data-slot="'+slot+'">Une autre</button></div>':'<p class="sugg">Aucune tâche choisie.</p><div class="acts2"><button class="b sm" data-act="pick" data-slot="'+slot+'">Choisir une tâche</button></div>')+'</div>';
 }
@@ -362,32 +380,30 @@ function card(d){
   const projs=open(d.id),one=domainOne(d),t=today(),id=esc(d.id),un=!!ui.unfold[d.id];
   const nb=S.buys.filter(b=>!b.done&&buyDom(b)===d).length;
   const late=desc(d.id).filter(i=>!i.done&&okDate(i.due)&&i.due<t).length;
-  let mid='<p class="empty">Aucun projet en cours.</p>';
+  let mid='<p class="empty">'+(projs.length?'Rien à faire pour l\'instant.':'Aucun projet en cours.')+'</p>';
   if(one){
-    const p=projs[0],tk=desc(p.id).filter(leaf),dn=tk.filter(i=>i.done).length,pct=tk.length?Math.round(dn/tk.length*100):0,tr=crumbs(one);
+    const p=trail(one)[0],tk=desc(p.id).filter(i=>leaf(i)&&!waiting(i)),dn=tk.filter(i=>i.done).length,pct=tk.length?Math.round(dn/tk.length*100):0,tr=crumbs(one);
     mid='<p class="lab">One thing</p><div class="oneRow"><button class="chk" data-act="chk" data-id="'+esc(one.id)+'" aria-pressed="false" aria-label="Marquer comme fait">'+CHK+'</button><div><p class="one">'+esc(one.title)+'</p>'+(tr?'<p class="tr">'+tr+'</p>':'')+dueChip(one)+'</div></div>'
       +(tk.length>1?'<div class="bar"><i style="width:'+pct+'%"></i></div><p class="tr barl">'+dn+'/'+tk.length+' tâches de ce projet</p>':'');
   }
-  const list=projs.map((p,k)=>{const c=cur(p);return '<li class="'+(k?'':'first')+'" data-act="proj" data-id="'+esc(p.id)+'"><span class="rk">'+(k+1)+'</span><div><b>'+esc(p.title)+'</b>'+(k&&c!==p&&c.title!==p.title?'<span class="t">'+esc(c.title)+'</span>':'')+'</div></li>'}).join('');
+  const shown=projs.slice(0,3),more=projs.length-shown.length;
+  const list=shown.map((p,k)=>{const c=nextUp(p),w=c?'':nextWait(p),sub=c?(c!==one&&c.title!==p.title?esc(c.title):''):(w?'Prochaine fois : '+fmtW(w):'');return '<li class="'+(k?'':'first')+'" data-act="proj" data-id="'+esc(p.id)+'"><span class="rk">'+(k+1)+'</span><div><b>'+esc(p.title)+'</b>'+(sub?'<span class="t">'+sub+'</span>':'')+'</div></li>'}).join('');
   return '<article class="card'+(un?'':' fold')+'" tabindex="0" data-act="dom" data-id="'+id+'" data-dom="'+id+'" style="--c:'+col(d.color)+'"><div class="ch"><button class="dgrip" data-act="noop" aria-label="Déplacer le domaine">'+GRIP+'</button><span class="dot"></span><h2>'+esc(d.name)+'</h2><span class="cnt">'+pl(projs.length,'projet','projets')+'</span></div>'+mid
     +(list?'<p class="lab2">Projets par importance</p><ul class="pj">'+list+'</ul>':'')
-    +(projs.length>1?'<button class="fb" data-act="fold" data-id="'+id+'">'+(un?'Masquer les projets':'Voir les '+projs.length+' projets')+'</button>':'')
+    +(more?'<p class="more2">'+pl(more,'projet en attente','projets en attente')+'</p>':'')
+    +(projs.length>1?'<button class="fb" data-act="fold" data-id="'+id+'">'+(un?'Masquer les projets':'Voir les projets')+'</button>':'')
     +(late?'<p class="ft late">'+pl(late,'tâche en retard','tâches en retard')+'</p>':'')
     +(nb?'<p class="ft">'+pl(nb,'achat en attente','achats en attente')+'</p>':'')+'</article>';
 }
 function home(){
-  const o=topOne();let hero;
-  if(o){const d=domOf(o),tr=crumbs(o);
-    hero='<section class="hero" style="--c:'+col(d&&d.color)+'"><p class="lab">One thing du moment</p><div class="oneRow"><button class="chk" data-act="chk" data-id="'+esc(o.id)+'" aria-pressed="false" aria-label="Marquer comme fait">'+CHK+'</button><div><p class="one">'+esc(o.title)+'</p><p class="tr"><span class="dot sm"></span> '+esc(d?d.name:'')+(tr?' · '+tr:'')+'</p>'+dueChip(o)+(o.note?'<p class="note2">'+linkify(o.note)+'</p>':'')+'</div></div></section>'}
-  else hero='<section class="hero"><p class="lab">One thing du moment</p><p class="one">Rien en cours</p><p class="tr">Ajoute un projet dans un domaine pour commencer.</p></section>';
-  return '<main class="wrap"><div class="top2">'+hero+'<section class="today"><h2 class="tt">Aujourd\'hui</h2>'+slotHtml('pro')+slotHtml('perso')+'</section></div>'
+  return '<main class="wrap"><section class="top2"><div class="today"><h2 class="tt">Aujourd\'hui</h2>'+slotHtml('pro')+slotHtml('perso')+'</div></section>'
     +'<section class="grid" id="dgrid">'+doms().map(card).join('')+'<button class="card addc" data-act="adddom"><span>+</span>Ajouter un domaine</button></section></main>';
 }
 
 /* Domaine, projet, étape */
 function row(i,lvl,rank){
   let meta='';
-  if(i.level===1){const c=cur(i);meta=pl(kids(i.id).length,'étape','étapes')+(c!==i&&!i.done&&c.title!==i.title?' · '+esc(c.title):'')}
+  if(i.level===1){const c=nextUp(i),w=c?'':nextWait(i);meta=pl(kids(i.id).length,'étape','étapes')+(i.done?'':c&&c!==i&&c.title!==i.title?' · '+esc(c.title):w?' · prochaine fois : '+fmtW(w):'')}
   else if(i.level===2){const t=kids(i.id);meta=t.length?t.filter(x=>x.done).length+'/'+t.length+' tâches':''}
   if(i.done&&i.doneAt)meta+=(meta?' · ':'')+'fait le '+fmtD(i.doneAt);
   const id=esc(i.id),openable=lvl<3,dc=dueChip(i);
@@ -398,7 +414,7 @@ function buyRow(b,showP){
   const p=byId(b.pid),d=buyDom(b),id=esc(b.id),pr=[1,2,3].includes(+b.prio)?+b.prio:2;
   const lk=/^https:\/\//i.test(b.link||'')?'<a class="lk" href="'+esc(b.link)+'" target="_blank" rel="noopener">Lien</a>':'';
   return '<div class="brow'+(b.done?' done':'')+'" style="--c:'+col(d&&d.color)+'"><button class="chk" data-act="bchk" data-id="'+id+'" aria-label="Acheté" aria-pressed="'+!!b.done+'">'+CHK+'</button><div class="rt" data-act="bedit" data-id="'+id+'"><b>'+esc(b.name)+'</b><small>'
-    +(showP?'<span class="dot sm"></span>'+esc(p?p.title:(d?d.name:'Sans projet'))+' · ':'')+'<span class="pr p'+pr+'">'+PR[pr]+'</span>'+(b.date?' · '+fmtD(b.date):'')+(b.done&&b.doneAt?' · acheté le '+fmtD(b.doneAt):'')+'</small></div>'+lk+'<span class="price">'+(b.price?eur(b.price):'')+'</span></div>';
+    +(showP?'<span class="dot sm"></span>'+esc(p?p.title:(d?d.name:'Sans projet'))+' · ':'')+(b.lieu?esc(b.lieu)+' · ':'')+'<span class="pr p'+pr+'">'+PR[pr]+'</span>'+(b.date?' · '+fmtD(b.date):'')+(b.done&&b.doneAt?' · acheté le '+fmtD(b.doneAt):'')+'</small></div>'+lk+'<span class="price">'+(b.price?eur(b.price):'')+'</span></div>';
 }
 function buysPanel(node){
   const bs=sortB(S.buys.filter(b=>b.pid===node.id)),vis=ui.past?bs:bs.filter(b=>!b.done),tot=bs.filter(b=>!b.done).reduce((s,b)=>s+(+b.price||0),0);
@@ -409,9 +425,9 @@ function domainView(){
   const nodes=ui.path.slice(1).map(byId);if(nodes.some(n=>!n)){ui.path=[d.id];return domainView()}
   const lvl=ui.path.length,pid=ui.path[lvl-1],node=lvl>1?nodes[nodes.length-1]:null;
   const cr=['<button data-act="crumb" data-i="-1">Vue globale</button>','<button data-act="crumb" data-i="0">'+esc(d.name)+'</button>'].concat(nodes.map((n,i)=>'<button data-act="crumb" data-i="'+(i+1)+'">'+esc(n.title)+'</button>')).join('<span>›</span>');
-  const here=node?cur(node):domainOne(d);
+  const here=node?nextUp(node):domainOne(d),wt=node?nextWait(node):'';
   let strip;
-  if(!here||here===node)strip='<div class="here none">'+(node&&node.done?'Terminé.':'Rien en cours à ce niveau. Ajoute la suite ci-dessous.')+'</div>';
+  if(!here||here===node)strip='<div class="here none">'+(node&&node.done?'Terminé.':wt?'Rien à faire pour l\'instant. Prochaine fois : '+fmtW(wt):'Rien en cours à ce niveau. Ajoute la suite ci-dessous.')+'</div>';
   else{const tr=crumbs(here,node?trail(node).length:0);
     strip='<div class="here"><p class="lab">'+(here===domainOne(d)?'One thing':'Tu en es là')+'</p><div class="oneRow"><button class="chk" data-act="chk" data-id="'+esc(here.id)+'" aria-pressed="false" aria-label="Marquer comme fait">'+CHK+'</button><div><p class="one">'+esc(here.title)+'</p>'+(tr?'<p class="tr">'+tr+'</p>':'')+dueChip(here)+(here.note?'<p class="note2">'+linkify(here.note)+'</p>':'')+'</div></div></div>'}
   const all=kids(pid),list=ui.past?all:all.filter(i=>!i.done),hid=all.length-list.length;
@@ -424,9 +440,11 @@ function domainView(){
 }
 function buysView(){
   let bs=S.buys;if(ui.filter)bs=bs.filter(b=>{const d=buyDom(b);return d&&d.id===ui.filter});
+  if(ui.lieu)bs=bs.filter(b=>(b.lieu||'').trim().toLowerCase()===ui.lieu.toLowerCase());
   const pend=bs.filter(b=>!b.done),vis=ui.past?bs:pend,tot=pend.reduce((s,b)=>s+(+b.price||0),0);
   const chips=[{id:'',name:'Tous'}].concat(doms()).map(d=>'<button class="chip'+(ui.filter===d.id?' on':'')+'" data-act="filter" data-id="'+esc(d.id)+'"'+(d.id?' style="--c:'+col(d.color)+'"':'')+'>'+(d.id?'<span class="dot sm"></span>':'')+esc(d.name)+'</button>').join('');
-  return '<main class="wrap dv"><div class="dh"><h2 class="big">Achats</h2><button class="b pri" data-act="addbuy" data-pid="">+ Ajouter</button></div><p class="sum"><strong>'+eur(tot)+'</strong>à prévoir sur '+pl(pend.length,'achat','achats')+'</p><div class="chips">'+chips+'</div>'
+  const L=lieux(),lc=L.length?'<div class="chips"><span class="cl">Lieu</span>'+[''].concat(L).map(l=>'<button class="chip'+((ui.lieu||'').toLowerCase()===l.toLowerCase()?' on':'')+'" data-act="lieu" data-v="'+esc(l)+'">'+(l?esc(l):'Tous les lieux')+'</button>').join('')+'</div>':'';
+  return '<main class="wrap dv"><div class="dh"><h2 class="big">Achats</h2><button class="b pri" data-act="addbuy" data-pid="">+ Ajouter</button></div><p class="sum"><strong>'+eur(tot)+'</strong>à prévoir sur '+pl(pend.length,'achat','achats')+'</p><div class="chips">'+chips+'</div>'+lc
     +'<section class="panel"><div>'+(sortB(vis).map(b=>buyRow(b,true)).join('')||'<p class="emp">Rien à acheter.</p>')+'</div>'+(!ui.past&&bs.length>pend.length?'<button class="lnk" data-act="past">Voir '+pl(bs.length-pend.length,'achat fait','achats faits')+'</button>':'')+'</section></main>';
 }
 function accView(){
@@ -469,7 +487,7 @@ function field(f){
   if(f.type==='color'){const inPal=PAL.includes(f.v);return '<fieldset class="sw"><legend>Couleur</legend>'+PAL.map(c=>'<label style="--c:'+c+'"><input type="radio" name="color" value="'+c+'"'+(c===f.v?' checked':'')+' aria-label="Couleur '+c+'"><span></span></label>').join('')+'<label class="cc" for="f-cc">Autre couleur<input type="color" id="f-cc" name="cc" value="'+(inPal?'#888888':col(f.v))+'"></label></fieldset>'}
   if(f.type==='select')return '<label for="'+id+'">'+f.l+'</label><select id="'+id+'" name="'+f.n+'">'+f.opts+'</select>';
   if(f.type==='area')return '<label for="'+id+'">'+f.l+'</label><textarea id="'+id+'" name="'+f.n+'" rows="3"'+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+'>'+esc(f.v)+'</textarea>';
-  return '<label for="'+id+'">'+f.l+'</label><input id="'+id+'" name="'+f.n+'" type="'+(f.type||'text')+'" value="'+esc(f.v)+'"'+(f.im?' inputmode="'+f.im+'"':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+' autocomplete="off" autocapitalize="'+(f.ac||'sentences')+'">';
+  return '<label for="'+id+'">'+f.l+'</label><input id="'+id+'" name="'+f.n+'" type="'+(f.type||'text')+'" value="'+esc(f.v)+'"'+(f.im?' inputmode="'+f.im+'"':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+(f.dl?' list="dl-'+f.n+'"':'')+' autocomplete="off" autocapitalize="'+(f.ac||'sentences')+'">'+(f.dl?'<datalist id="dl-'+f.n+'">'+f.dl.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>':'');
 }
 function openDlg(o){
   dlg=o;
@@ -489,9 +507,12 @@ function moveOpts(i){
 }
 function editItem(i){
   const W=['le projet','l\'étape','la tâche'][i.level-1],ML=['Domaine','Projet','Étape'][i.level-1];
-  openDlg({title:'Modifier '+W,fields:[{n:'t',l:'Nom',v:i.title},{n:'mv',l:ML+' (change-le pour déplacer)',type:'select',opts:moveOpts(i)},{n:'due',l:'Date limite (facultatif)',type:'date',v:okDate(i.due)?i.due:''},{n:'note',l:'Note',type:'area',v:i.note||'',ph:'Infos utiles, liens…'}],
+  const fs=[{n:'t',l:'Nom',v:i.title},{n:'mv',l:ML+' (change-le pour déplacer)',type:'select',opts:moveOpts(i)},{n:'due',l:'Date limite ou date prévue (facultatif)',type:'date',v:okDate(i.due)?i.due:''}];
+  if(i.level>1&&leaf(i))fs.push({n:'rep',l:'Répéter',type:'select',opts:[['','Jamais']].concat(Object.entries(REP)).map(([v,l])=>'<option value="'+v+'"'+((i.rep||'')===v?' selected':'')+'>'+l+'</option>').join('')});
+  fs.push({n:'note',l:'Note',type:'area',v:i.note||'',ph:'Infos utiles, liens…'});
+  openDlg({title:'Modifier '+W,fields:fs,
     onSave:v=>{const t=(v.t||'').trim();if(!t)return need('f-t');
-      i.title=t;i.due=okDate(v.due)?v.due:'';i.note=(v.note||'').trim();let msg='';
+      i.title=t;i.due=okDate(v.due)?v.due:'';i.note=(v.note||'').trim();if('rep' in v)i.rep=REP[v.rep]?v.rep:'';let msg='';
       if(v.mv&&v.mv!==i.parent&&(dom(v.mv)||byId(v.mv))){const old=i.parent,o=nextOrd(v.mv);i.parent=v.mv;i.order=o;if(byId(old))msg=settle(old)||msg;if(byId(v.mv))msg=settle(v.mv)||msg;
         if(ui.path.includes(i.id)){const dm=domOf(i);ui.path=dm?[dm.id].concat(trail(i).map(x=>x.id)):[]}}
       touch(i);commit();if(msg)toast(msg)},
@@ -527,22 +548,24 @@ function editBuy(b,pid){
   const opt=(v,l)=>'<option value="'+esc(v)+'"'+(v===cv?' selected':'')+'>'+esc(l)+'</option>';
   const opts=opt('','Sans domaine ni projet')+doms().map(d=>'<optgroup label="'+esc(d.name)+'">'+opt('d:'+d.id,d.name+' (sans projet)')+S.items.filter(i=>i.level===1&&i.parent===d.id&&(!i.done||i.id===cv)).sort((a,c)=>a.order-c.order).map(p=>opt(p.id,p.title)).join('')+'</optgroup>').join('');
   const pr=b?+b.prio||2:2;
-  openDlg({title:isNew?'Nouvel achat':'Modifier l\'achat',fields:[{n:'t',l:'Nom',v:b?b.name:''},{n:'price',l:'Prix (€)',v:b&&b.price?String(b.price).replace('.',','):'',im:'decimal',ph:'0,00'},{n:'link',l:'Lien',v:b?b.link:'',im:'url',ph:'https://',ac:'off'},
+  openDlg({title:isNew?'Nouvel achat':'Modifier l\'achat',fields:[{n:'t',l:'Nom',v:b?b.name:''},{n:'lieu',l:'Lieu',v:b?b.lieu||'':(ui.lieu||''),ph:'Ex. Leroy Merlin, Amazon',dl:lieux()},{n:'price',l:'Prix (€)',v:b&&b.price?String(b.price).replace('.',','):'',im:'decimal',ph:'0,00'},{n:'link',l:'Lien',v:b?b.link:'',im:'url',ph:'https://',ac:'off'},
     {n:'prio',l:'Priorité',type:'select',opts:[1,2,3].map(n=>'<option value="'+n+'"'+(n===pr?' selected':'')+'>'+PR[n]+'</option>').join('')},{n:'date',l:'Date',type:'date',v:b?b.date:''},{n:'pid',l:'Domaine ou projet',type:'select',opts:opts}],
     onSave:v=>{const t=(v.t||'').trim();if(!t)return need('f-t');const sel=v.pid||'',isD=sel.startsWith('d:');
-      const o={name:t,price:parseFloat(String(v.price||'').replace(',','.'))||0,link:(v.link||'').trim(),prio:+v.prio||2,date:v.date||'',pid:isD?'':sel,dom:isD?sel.slice(2):''};
+      const o={name:t,lieu:(v.lieu||'').trim(),price:parseFloat(String(v.price||'').replace(',','.'))||0,link:(v.link||'').trim(),prio:+v.prio||2,date:v.date||'',pid:isD?'':sel,dom:isD?sel.slice(2):''};
       if(isNew)S.buys.push(touch(Object.assign({id:uid(),done:false,doneAt:null},o)));else touch(Object.assign(b,o));commit()},
     onDelete:isNew?null:()=>{snap();kill([b.id]);S.buys=S.buys.filter(x=>x!==b);commit();toast('Achat supprimé',true)}});
 }
-function pickDlg(slot){
-  const ds=doms(),pro=ds.filter(isPro),oth=ds.filter(d=>!isPro(d));
-  const html=(slot==='pro'?pro.concat(oth):oth.concat(pro)).map(d=>{const tasks=open(d.id).flatMap(p=>openLeaves(p).map(t=>[t,p]));
-    return tasks.length?'<p class="pg"><span class="dot sm" style="--c:'+col(d.color)+'"></span>'+esc(d.name)+'</p>'+tasks.map(([t,p])=>'<button type="button" class="pk" data-act="pickset" data-slot="'+slot+'" data-id="'+esc(t.id)+'"><b>'+esc(t.title)+'</b>'+(p.title!==t.title?'<small>'+esc(p.title)+'</small>':'')+'</button>').join(''):''}).join('');
-  openDlg({title:PSLOT[slot],noFocus:true,html:'<p>Touche la tâche à faire.</p>'+(html||'<p>Aucune tâche ouverte.</p>')+(pickOf(slot)?'<button type="button" class="lnk" data-act="pickclear" data-slot="'+slot+'">Retirer le choix</button>':'')});
+function pickDlg(slot,mode){
+  const nx=mode==='next',ds=doms(),pro=ds.filter(isPro),oth=ds.filter(d=>!isPro(d)),c0=pickOf(slot);
+  const html=(slot==='pro'?pro.concat(oth):oth.concat(pro)).map(d=>{const tasks=open(d.id).flatMap(p=>openLeaves(p).filter(t=>!waiting(t)&&t!==c0).map(t=>[t,p]));
+    return tasks.length?'<p class="pg"><span class="dot sm" style="--c:'+col(d.color)+'"></span>'+esc(d.name)+'</p>'+tasks.map(([t,p])=>'<button type="button" class="pk" data-act="pickset" data-slot="'+slot+'" data-mode="'+(nx?'next':'')+'" data-id="'+esc(t.id)+'"><b>'+esc(t.title)+'</b>'+(p.title!==t.title?'<small>'+esc(p.title)+'</small>':'')+'</button>').join(''):''}).join('');
+  const has=nx?!!nextOf(slot):!!c0;
+  openDlg({title:nx?PSLOT[slot]+' : ensuite':PSLOT[slot],noFocus:true,html:'<p>'+(nx?'Choisis la tâche qui prendra la place dès que tu auras coché celle du jour.':'Touche la tâche à faire.')+'</p>'+(html||'<p>Aucune tâche ouverte.</p>')+(has?'<button type="button" class="lnk" data-act="pickclear" data-slot="'+slot+'" data-mode="'+(nx?'next':'')+'">Retirer le choix</button>':'')});
 }
-function setPick(slot,id){
-  S.picks=S.picks||[];let r=S.picks.find(x=>x.id===slot);if(!r){r={id:slot,task:''};S.picks.push(r)}
-  r.task=id||'';touch(r);if(dlg)closeDlg();commit();if(id)toast(PSLOT[slot]+' choisi');
+function setPick(slot,id,mode){
+  S.picks=S.picks||[];let r=pickRec(slot);if(!r){r={id:slot,task:'',next:''};S.picks.push(r)}
+  if(mode==='next')r.next=id||'';else{r.task=id||'';if(r.next&&r.next===id)r.next=''}
+  touch(r);if(dlg)closeDlg();commit();if(id)toast(mode==='next'?'Tâche suivante choisie':PSLOT[slot]+' choisi');
 }
 function settings(){
   const on=!!SY.token;
@@ -570,16 +593,21 @@ const A={
   filter:el=>{ui.filter=el.dataset.id;render()},
   fold:el=>{const id=el.dataset.id;if(ui.unfold[id])delete ui.unfold[id];else ui.unfold[id]=1;try{localStorage.setItem(K+'-unfold',JSON.stringify(ui.unfold))}catch(e){}render()},
   accall:()=>{ui.accAll=true;render()},
-  chk:el=>{const i=byId(el.dataset.id);if(!i)return;snap();i.done=!i.done;i.doneAt=i.done?today():null;touch(i);const msg=i.level>1?settle(i.parent):'';commit();if(i.done)toast(msg||(i.level>1&&leaf(i)?'Fait. La suite devient le One thing.':'Terminé'),true)},
+  chk:el=>{const i=byId(el.dataset.id);if(!i)return;snap();i.done=!i.done;i.doneAt=i.done?today():null;touch(i);let extra='',prom=null;
+    if(i.done&&i.rep&&REP[i.rep]){const c=touch({id:uid(),parent:i.parent,level:i.level,title:i.title,note:i.note||'',rep:i.rep,due:nextOcc(i),done:false,doneAt:null,order:i.order});S.items.push(c);extra='Prochaine fois : '+fmtW(c.due)}
+    if(i.done)(S.picks||[]).forEach(r=>{if(r.task===i.id&&r.next&&live(r.next)){r.task=r.next;r.next='';touch(r);prom=byId(r.task)}});
+    const msg=i.level>1?settle(i.parent):'';commit();
+    if(i.done)toast(msg||(prom?'Fait. Ensuite : '+prom.title:extra?'Fait. '+extra:(i.level>1&&leaf(i)?'Fait. La suite devient le One thing.':'Terminé')),true)},
   bchk:el=>{const b=S.buys.find(x=>x.id===el.dataset.id);if(!b)return;snap();b.done=!b.done;b.doneAt=b.done?today():null;touch(b);commit();if(b.done)toast('Acheté',true)},
   edit:el=>{const i=byId(el.dataset.id);if(i)editItem(i)},
   dedit:el=>{const d=dom(el.dataset.id);if(d)editDom(d)},
   adddom:()=>editDom(null),
   bedit:el=>{const b=S.buys.find(x=>x.id===el.dataset.id);if(b)editBuy(b)},
   addbuy:el=>editBuy(null,el.dataset.pid||''),
-  pick:el=>pickDlg(el.dataset.slot),
-  pickset:el=>setPick(el.dataset.slot,el.dataset.id),
-  pickclear:el=>setPick(el.dataset.slot,''),
+  pick:el=>pickDlg(el.dataset.slot,el.dataset.mode),
+  pickset:el=>setPick(el.dataset.slot,el.dataset.id,el.dataset.mode),
+  pickclear:el=>setPick(el.dataset.slot,'',el.dataset.mode),
+  lieu:el=>{ui.lieu=el.dataset.v||'';render()},
   clear:()=>{snap();kill(S.items.map(x=>x.id).concat(S.buys.map(x=>x.id)));S.items=[];S.buys=[];S.picks.forEach(r=>{r.task='';touch(r)});S.sample=false;commit();toast('Exemples effacés',true)},
   undo:()=>{if(!undo)return;const pv=JSON.parse(undo),C=['domains','items','buys','picks'],cm=new Map(),keep=new Set(),t=now()+1;
     C.forEach(k=>(S[k]||[]).forEach(r=>cm.set(r.id,JSON.stringify(r))));
